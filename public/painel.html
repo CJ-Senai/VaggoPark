@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaggo • Painel</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.locatecontrol/dist/L.Control.Locate.min.css"/>
+
+  <link rel="stylesheet" href="painel.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">V</div>
+        <div class="logo-info">
+          <h1>Vaggo</h1>
+          <p id="nomeUsuario">Carregando...</p>
+        </div>
+      </div>
+      <button id="btnSair" title="Sair">↩</button>
+    </header>
+
+    <div class="search-box">
+      <span class="search-icon">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span>
+      <input type="text" placeholder="Buscar estacionamento..." id="inputBusca"/>
+    </div>
+
+    <nav class="abas">
+      <div class="aba ativa" data-aba="estacionamentos">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <p>Todos</p>
+      </div>
+      <!-- NOVO: aba de favoritos -->
+      <div class="aba" data-aba="favoritos">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <p>Favoritos</p>
+      </div>
+    </nav>
+
+    <section id="abaEstacionamentos" class="lista-scroll">
+      <p class="lista-label">Lista de Estacionamentos</p>
+      <div id="listaEstacionamentos"></div>
+    </section>
+
+    <!-- NOVO: seção de favoritos -->
+    <section id="abaFavoritos" class="lista-scroll" hidden>
+      <p class="lista-label">Estacionamentos Favoritos</p>
+      <div id="listaFavoritos"></div>
+    </section>
+
+    <footer class="sidebar-footer">
+      <div class="footer-box">
+        <div class="footer-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Vaggo Smart Parking</strong>
+          <span>Gerencie vagas com rapidez e praticidade.</span>
+        </div>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- MAPA -->
+  <main class="map-area">
+    <div class="map-header">
+      <div>
+        <h2>Mapa Inteligente</h2>
+        <p>Visualize estacionamentos disponíveis em tempo real.</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button id="btnRota" class="btn-rota" disabled>
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="5" r="2"/><path d="M12 7v10"/><path d="M8 17h8"/>
+            <circle cx="12" cy="19" r="2"/><path d="M5 5h4M15 5h4"/>
+          </svg>
+          Traçar Rota
+        </button>
+        <button id="btnLimparRota" class="btn-limpar-rota" hidden>
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          Limpar Rota
+        </button>
+        <button id="btnMeuLocal" class="btn-local">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          </svg>
+          Meu Local
+        </button>
+      </div>
+    </div>
+
+    <div id="rotaInfo" class="rota-info" hidden>
+      <div class="rota-info-inner">
+        <div class="rota-stat">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          <span id="rotaDistancia">–</span>
+        </div>
+        <div class="rota-divider"></div>
+        <div class="rota-stat">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="rotaTempo">–</span>
+        </div>
+        <div class="rota-divider"></div>
+        <div class="rota-stat rota-destino">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="rotaNomeDestino">–</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="map"></div>
+  </main>
+
+  <!-- RESERVAS -->
+  <aside class="right">
+    <section id="abaReservas" class="reservas-box">
+      <div class="reservas-topo">
+        <div>
+          <h3>Minhas Reservas</h3>
+          <p>Acompanhe suas reservas ativas.</p>
+        </div>
+        <div class="contador" id="contadorReservas">0</div>
+      </div>
+      <div id="listaReservas">
+        <div class="empty">
+          <div class="empty-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <p>Nenhuma reserva ainda</p>
+          <span>Suas reservas aparecerão aqui.</span>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+    MODAL PRINCIPAL (reserva)
+════════════════════════════════════════════ -->
+<div class="modal" id="modal">
+  <div class="modal-overlay"></div>
+  <div class="modal-box">
+
+    <button id="modalFechar" class="modal-fechar">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- Etapas -->
+    <div class="modal-steps">
+      <div class="step active" id="step1dot"><span>1</span><p>Dados</p></div>
+      <div class="step-line"></div>
+      <div class="step" id="step2dot"><span>2</span><p>Confirmação</p></div>
+    </div>
+
+    <!-- ── ETAPA 1: Formulário ── -->
+    <div id="etapa1">
+      <div class="modal-top">
+        <div class="modal-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="modalNome"></h2>
+          <p id="modalPrecoLabel">Carregando preço...</p>
+          <!-- NOVO: estrelas de avaliação no topo do modal -->
+          <div id="modalAvaliacaoTopo" class="modal-avaliacao-topo"></div>
+        </div>
+      </div>
+
+      <div class="modal-form">
+        <div class="campo">
+          <label>Nome</label>
+          <input id="inputNome" placeholder="Digite seu nome"/>
+        </div>
+        <div class="campo">
+          <label>Tipo de veículo</label>
+          <select id="inputTipo">
+            <option value="Carro">🚗 Carro</option>
+            <option value="Moto">🏍 Moto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Placa</label>
+          <input id="inputPlaca" placeholder="ABC1D23" maxlength="7"/>
+        </div>
+
+        <!-- NOVO: Agendamento -->
+        <div class="campo campo-agendamento">
+          <label>Agendamento <span class="label-opcional">(opcional)</span></label>
+          <div class="agendamento-toggle">
+            <button type="button" id="btnAgendamentoNao" class="ag-btn ag-btn-ativo">Imediato</button>
+            <button type="button" id="btnAgendamentoSim" class="ag-btn">Agendar</button>
+          </div>
+        </div>
+
+        <div id="camposAgendamento" class="campos-agendamento" hidden>
+          <div class="campo">
+            <label>Data e hora de entrada</label>
+            <input type="datetime-local" id="inputEntradaAgendada"/>
+          </div>
+          <div class="campo">
+            <label>Data e hora de saída</label>
+            <input type="datetime-local" id="inputSaidaAgendada"/>
+          </div>
+        </div>
+
+        <div class="campo" id="campoHoras">
+          <label>Quantidade de horas</label>
+          <div class="horas-input">
+            <button id="btnHorasMenos" class="hora-btn">−</button>
+            <span id="horasValor">1</span>
+            <button id="btnHorasMais" class="hora-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="valor-resumo">
+        <div class="valor-linha">
+          <span>Preço por hora</span>
+          <span id="resumoPrecoHora">R$ –</span>
+        </div>
+        <div class="valor-linha">
+          <span>Horas</span>
+          <span id="resumoHoras">1h</span>
+        </div>
+        <div class="valor-linha valor-total-linha">
+          <span>Total estimado</span>
+          <span id="resumoTotal">R$ –</span>
+        </div>
+      </div>
+
+      <div id="modalErro" hidden></div>
+
+      <button id="btnIrPagamento">
+        Confirmar Reserva
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── ETAPA 2: Sucesso ── -->
+    <div id="etapa2" hidden>
+      <div class="sucesso-area">
+        <div class="sucesso-icon">
+          <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h2>Reserva confirmada!</h2>
+        <p id="sucessoTexto">Sua vaga está reservada.</p>
+
+        <div class="sucesso-detalhes" id="sucessoDetalhes"></div>
+
+        <button id="btnFecharSucesso">Concluir</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+    MODAL DE AVALIAÇÃO
+════════════════════════════════════════════ -->
+<div class="modal" id="modalAvaliacao">
+  <div class="modal-overlay" id="modalAvaliacaoOverlay"></div>
+  <div class="modal-box modal-box-avaliacao">
+
+    <button id="modalAvaliacaoFechar" class="modal-fechar">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="modal-top" style="margin-bottom:20px">
+      <div class="modal-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Avaliar Estacionamento</h2>
+        <p id="avaliacaoNomeEstac">–</p>
+      </div>
+    </div>
+
+    <div class="avaliacao-estrelas-wrapper">
+      <p>Sua nota</p>
+      <div class="estrelas-interativas" id="estrelasInterativas">
+        <span class="estrela-btn" data-nota="1">★</span>
+        <span class="estrela-btn" data-nota="2">★</span>
+        <span class="estrela-btn" data-nota="3">★</span>
+        <span class="estrela-btn" data-nota="4">★</span>
+        <span class="estrela-btn" data-nota="5">★</span>
+      </div>
+      <p class="estrelas-label" id="estrelasLabel">Selecione uma nota</p>
+    </div>
+
+    <div class="campo">
+      <label>Comentário <span class="label-opcional">(opcional)</span></label>
+      <textarea id="inputComentario" placeholder="Conte sua experiência..." rows="3" style="resize:vertical;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;background:var(--bg);color:var(--text)"></textarea>
+    </div>
+
+    <div id="avaliacaoErro" hidden style="color:#ef4444;font-size:13px;margin-bottom:10px"></div>
+
+    <button id="btnEnviarAvaliacao" class="btn-avaliacao-enviar">
+      Enviar Avaliação
+    </button>
+
+    <!-- Lista de avaliações existentes -->
+    <div class="avaliacao-lista-wrap">
+      <p class="lista-label" style="margin-top:16px">Avaliações recentes</p>
+      <div id="listaAvaliacoes"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+<script src="https://unpkg.com/leaflet.locatecontrol/dist/L.Control.Locate.min.js"></script>
+
+<script src="painel.js"></script>
+</body>
+</html>

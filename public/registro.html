@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vaggo • Criar Conta</title>
+
+  <link rel="stylesheet" href="registro.css" />
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <!-- Fundo -->
+  <div class="bg"></div>
+
+  <!-- Decorações -->
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+
+  <!-- Card Cadastro -->
+  <main class="container">
+
+    <div class="card">
+
+      <!-- Topo -->
+      <div class="topo">
+
+        <div class="logo">
+
+          <div class="logo-icon">
+            V
+          </div>
+
+          <div class="logo-text">
+            <h1>Vaggo</h1>
+          </div>
+
+        </div>
+
+        <div class="texto">
+          <h2>Criar conta</h2>
+
+          <p>
+            Cadastre-se para acessar o sistema
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Erro -->
+      <div class="erro" id="erro" hidden></div>
+
+      <!-- Formulário -->
+      <form id="formCadastro">
+
+        <!-- Nome -->
+        <div class="campo">
+
+          <label for="nome">Nome completo</label>
+
+          <div class="input-box">
+
+            <input
+              type="text"
+              id="nome"
+              placeholder="Digite seu nome"
+              autocomplete="name"
+              required
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Email -->
+        <div class="campo">
+
+          <label for="email">E-mail</label>
+
+          <div class="input-box">
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite seu e-mail"
+              autocomplete="email"
+              required
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Senha -->
+        <div class="campo">
+
+          <label for="senha">Senha</label>
+
+          <div class="input-box">
+
+            <input
+              type="password"
+              id="senha"
+              placeholder="Crie uma senha"
+              autocomplete="new-password"
+              required
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Confirmar Senha -->
+        <div class="campo">
+
+          <label for="confirmarSenha">Confirmar senha</label>
+
+          <div class="input-box">
+
+            <input
+              type="password"
+              id="confirmarSenha"
+              placeholder="Confirme sua senha"
+              autocomplete="new-password"
+              required
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Termos -->
+        <div class="extras">
+
+          <label class="lembrar">
+
+            <input type="checkbox" id="checkTermos" required>
+
+            <span>
+              Li e aceito os <button type="button" class="link-termos" id="btnAbrirTermos">Termos de Uso e Política de Privacidade</button>
+            </span>
+
+          </label>
+
+        </div>
+
+        <!-- Botão -->
+        <button type="submit" id="btnCadastrar">
+
+          <span>
+            Criar conta
+          </span>
+
+        </button>
+
+      </form>
+
+      <!-- Login -->
+      <div class="login-link">
+
+        <p>
+          Já possui uma conta?
+          <a href="login.html">Entrar</a>
+        </p>
+
+      </div>
+
+      <!-- Rodapé -->
+      <div class="rodape">
+
+        <p>
+          © 2026 Vaggo
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       MODAL — TERMOS DE USO & LGPD
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalTermos" role="dialog" aria-modal="true" aria-labelledby="tituloTermos">
+
+    <div class="modal-termos">
+
+      <div class="modal-termos-header">
+
+        <div class="modal-termos-titulo">
+          <div class="modal-termos-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="tituloTermos">Termos de Uso e Privacidade</h3>
+            <p>Vaggo — conforme a Lei nº 13.709/2018 (LGPD)</p>
+          </div>
+        </div>
+
+        <button class="modal-termos-fechar" id="btnFecharTermos" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="modal-termos-corpo">
+
+        <!-- Intro -->
+        <p class="termos-intro">
+          Ao criar uma conta na plataforma Vaggo, você concorda com as condições abaixo. Leia com atenção — elas definem como seus dados são tratados e quais são seus direitos.
+        </p>
+
+        <!-- 1. Quem somos -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">01</div>
+          <div class="termos-bloco-corpo">
+            <h4>Controlador dos dados</h4>
+            <p>
+              A <strong>Vaggo</strong> é a controladora responsável pelo tratamento dos seus dados pessoais, nos termos do Art. 5º, VI da LGPD. Quaisquer dúvidas sobre privacidade podem ser enviadas ao nosso encarregado (DPO) pelo e-mail <span class="termos-code">privacidade@vaggo.com.br</span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Dados coletados -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">02</div>
+          <div class="termos-bloco-corpo">
+            <h4>Dados que coletamos</h4>
+            <p>Para operar a plataforma, coletamos somente o necessário (princípio da minimização — Art. 6º, III):</p>
+            <ul class="termos-lista">
+              <li><strong>Cadastro:</strong> nome completo, e-mail e senha (armazenada em hash).</li>
+              <li><strong>Uso do serviço:</strong> histórico de reservas, estacionamentos visitados, horários de entrada e saída.</li>
+              <li><strong>Localização:</strong> apenas quando você utiliza a função de mapa, com sua permissão expressa.</li>
+              <li><strong>Técnicos:</strong> endereço IP, tipo de dispositivo e logs de acesso para segurança e diagnóstico.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Finalidades -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">03</div>
+          <div class="termos-bloco-corpo">
+            <h4>Para que usamos seus dados</h4>
+            <p>Seus dados são tratados exclusivamente para as finalidades informadas (Art. 6º, I — princípio da finalidade):</p>
+            <ul class="termos-lista">
+              <li>Criar e gerenciar sua conta de acesso.</li>
+              <li>Processar reservas e pagamentos de vagas.</li>
+              <li>Exibir estacionamentos próximos e calcular rotas.</li>
+              <li>Enviar notificações sobre suas reservas (e-mail ou push, mediante preferência).</li>
+              <li>Melhorar a plataforma com base em dados agregados e anonimizados.</li>
+              <li>Cumprir obrigações legais, como emissão de nota fiscal e registros fiscais.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Base legal -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">04</div>
+          <div class="termos-bloco-corpo">
+            <h4>Base legal do tratamento</h4>
+            <p>O tratamento se baseia em (Art. 7º da LGPD):</p>
+            <ul class="termos-lista">
+              <li><strong>Consentimento (inciso I):</strong> para localização e comunicações de marketing.</li>
+              <li><strong>Execução de contrato (inciso V):</strong> para criar conta, fazer reservas e processar pagamentos.</li>
+              <li><strong>Obrigação legal (inciso II):</strong> para retenção de registros fiscais e de acesso (Marco Civil da Internet).</li>
+              <li><strong>Legítimo interesse (inciso IX):</strong> para prevenção de fraudes e melhoria de segurança da plataforma.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Compartilhamento -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">05</div>
+          <div class="termos-bloco-corpo">
+            <h4>Compartilhamento de dados</h4>
+            <p>
+              A Vaggo <strong>não vende seus dados</strong>. O compartilhamento ocorre somente com:
+            </p>
+            <ul class="termos-lista">
+              <li><strong>Operadores de estacionamento:</strong> nome e dados da reserva, para confirmar sua entrada.</li>
+              <li><strong>Processadoras de pagamento:</strong> dados de transação, sob contrato de confidencialidade.</li>
+              <li><strong>Autoridades públicas:</strong> quando exigido por ordem judicial ou obrigação legal.</li>
+            </ul>
+            <p>Todos os terceiros são contratualmente obrigados a tratar seus dados conforme a LGPD.</p>
+          </div>
+        </div>
+
+        <!-- 6. Retenção -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">06</div>
+          <div class="termos-bloco-corpo">
+            <h4>Por quanto tempo guardamos</h4>
+            <ul class="termos-lista">
+              <li>Dados de conta: enquanto sua conta estiver ativa.</li>
+              <li>Histórico de reservas: 5 anos (obrigação fiscal).</li>
+              <li>Logs de acesso: 6 meses (Marco Civil, Art. 15).</li>
+              <li>Após exclusão da conta: dados são anonimizados ou removidos em até 30 dias, salvo obrigação legal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 7. Seus direitos -->
+        <div class="termos-bloco termos-bloco-destaque">
+          <div class="termos-bloco-num">07</div>
+          <div class="termos-bloco-corpo">
+            <h4>Seus direitos (Art. 18 da LGPD)</h4>
+            <p>Você pode exercer a qualquer momento, via <span class="termos-code">privacidade@vaggo.com.br</span>:</p>
+            <div class="termos-direitos-grid">
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Confirmar se tratamos seus dados
+              </div>
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Acessar e corrigir seus dados
+              </div>
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Solicitar anonimização ou exclusão
+              </div>
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Revogar o consentimento
+              </div>
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Portabilidade dos seus dados
+              </div>
+              <div class="termos-direito-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Peticionar à ANPD
+              </div>
+            </div>
+            <p>Responderemos em até <strong>15 dias úteis</strong>, conforme previsto na LGPD.</p>
+          </div>
+        </div>
+
+        <!-- 8. Segurança -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">08</div>
+          <div class="termos-bloco-corpo">
+            <h4>Segurança dos dados</h4>
+            <p>
+              Adotamos medidas técnicas e administrativas (Art. 46 da LGPD): senhas em hash bcrypt, comunicação via HTTPS/TLS, acesso restrito por perfil e monitoramento de anomalias. Em caso de incidente relevante, notificaremos a ANPD e os titulares afetados no prazo legal.
+            </p>
+          </div>
+        </div>
+
+        <!-- 9. Cookies -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">09</div>
+          <div class="termos-bloco-corpo">
+            <h4>Cookies e rastreamento</h4>
+            <p>
+              Usamos cookies estritamente necessários para manter sua sessão autenticada. Não utilizamos cookies de rastreamento publicitário ou redes de anúncios de terceiros.
+            </p>
+          </div>
+        </div>
+
+        <!-- 10. Alterações -->
+        <div class="termos-bloco">
+          <div class="termos-bloco-num">10</div>
+          <div class="termos-bloco-corpo">
+            <h4>Alterações nesta política</h4>
+            <p>
+              Eventuais mudanças serão comunicadas por e-mail com antecedência mínima de 15 dias. O uso continuado da plataforma após a vigência da nova versão implica aceitação. A versão atual é de <strong>junho de 2026</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /corpo -->
+
+      <div class="modal-termos-rodape">
+        <button type="button" class="btn-termos-recusar" id="btnRecusarTermos">Recusar</button>
+        <button type="button" class="btn-termos-aceitar" id="btnAceitarTermos">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Aceitar e continuar
+        </button>
+      </div>
+
+    </div>
+
+  </div><!-- /modal-overlay -->
+
+  <!-- Script -->
+  <script src="registro.js"></script>
+  <script>
+    // Lógica do modal de termos
+    const modalTermos   = document.getElementById('modalTermos');
+    const btnAbrir      = document.getElementById('btnAbrirTermos');
+    const btnFechar     = document.getElementById('btnFecharTermos');
+    const btnAceitar    = document.getElementById('btnAceitarTermos');
+    const btnRecusar    = document.getElementById('btnRecusarTermos');
+    const checkTermos   = document.getElementById('checkTermos');
+
+    function abrirModal() {
+      modalTermos.classList.add('aberto');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharModal() {
+      modalTermos.classList.remove('aberto');
+      document.body.style.overflow = '';
+    }
+
+    btnAbrir.addEventListener('click', abrirModal);
+    btnFechar.addEventListener('click', fecharModal);
+
+    btnAceitar.addEventListener('click', () => {
+      checkTermos.checked = true;
+      fecharModal();
+    });
+
+    btnRecusar.addEventListener('click', () => {
+      checkTermos.checked = false;
+      fecharModal();
+    });
+
+    modalTermos.addEventListener('click', (e) => {
+      if (e.target === modalTermos) fecharModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalTermos.classList.contains('aberto')) fecharModal();
+    });
+  </script>
+
+</body>
+
+</html>

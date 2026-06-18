@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaggo • Entrar</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+
+  <!-- Luzes ambiente -->
+  <div class="bg">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+  </div>
+
+  <main class="container">
+    <div class="card">
+
+      <!-- Logo -->
+      <div class="topo">
+        <div class="logo">
+          <div class="logo-icon">V</div>
+          <div class="logo-text">
+            <h1>Vaggo</h1>
+            <span>Smart Parking</span>
+          </div>
+        </div>
+
+        <div class="topo-divisor"></div>
+
+        <div class="texto">
+          <h2>Bem-vindo</h2>
+          <p>Acesse sua conta para gerenciar suas reservas.</p>
+        </div>
+      </div>
+
+      <!-- Erro -->
+      <div class="erro" id="erro" hidden></div>
+
+      <!-- Formulário -->
+      <form id="formLogin">
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <div class="input-box">
+            <input
+              type="email"
+              id="email"
+              placeholder="seu@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="input-box">
+            <input
+              type="password"
+              id="senha"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="extras">
+          <label class="lembrar">
+            <input type="checkbox" />
+            <span>Lembrar acesso</span>
+          </label>
+          <a href="#" class="esqueceu">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" id="btnEntrar">
+          <span>Entrar</span>
+        </button>
+
+      </form>
+
+      <!-- Rodapé -->
+      <div class="rodape">
+        <p>Ainda não possui uma conta? <a href="registro.html">Criar conta</a></p>
+        <p>© 2026 Vaggo</p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+
+</body>
+</html>

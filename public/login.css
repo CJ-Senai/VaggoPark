@@ -1,0 +1,514 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   VARIÁVEIS
+========================================= */
+
+:root {
+  --roxo: #8b5cf6;
+  --roxo-forte: #7c3aed;
+  --roxo-escuro: #5b21b6;
+
+  --preto: #050507;
+  --preto-sec: #09090f;
+
+  --branco: #ffffff;
+
+  --cinza: #a1a1aa;
+  --cinza-claro: #d4d4d8;
+
+  --card: rgba(15, 15, 24, 0.78);
+  --borda: rgba(255,255,255,0.08);
+
+  --glass: rgba(255,255,255,0.04);
+
+  --transition: .28s cubic-bezier(.4,0,.2,1);
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+  font-family: 'Inter', sans-serif;
+
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at top left, rgba(124,58,237,.22), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(147,51,234,.18), transparent 30%),
+    linear-gradient(145deg, #040405, #09090f 45%, #050507);
+
+  color: var(--branco);
+
+  position: relative;
+}
+
+/* =========================================
+   FUNDO
+========================================= */
+
+.bg {
+  position: absolute;
+  inset: 0;
+
+  backdrop-filter: blur(2px);
+}
+
+/* =========================================
+   DECORAÇÕES
+========================================= */
+
+.deco {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: .45;
+
+  animation: flutuar 8s ease-in-out infinite;
+}
+
+.deco-1 {
+  width: 380px;
+  height: 380px;
+
+  background: #7c3aed;
+
+  top: -180px;
+  left: -140px;
+}
+
+.deco-2 {
+  width: 320px;
+  height: 320px;
+
+  background: #9333ea;
+
+  right: -120px;
+  bottom: -140px;
+
+  animation-delay: 2s;
+}
+
+@keyframes flutuar {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(18px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 20px;
+
+  position: relative;
+  z-index: 5;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+  width: 100%;
+  max-width: 420px;
+
+  background: var(--card);
+
+  border: 1px solid var(--borda);
+
+  backdrop-filter: blur(24px);
+
+  border-radius: 28px;
+
+  padding: 28px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 0 50px rgba(124,58,237,.18),
+    0 20px 80px rgba(0,0,0,.55);
+
+  animation: aparecer .5s ease;
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.04),
+      transparent 35%
+    );
+
+  pointer-events: none;
+}
+
+@keyframes aparecer {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+
+}
+
+/* =========================================
+   TOPO
+========================================= */
+
+.topo {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.logo-icon {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #9333ea
+    );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+  font-weight: 800;
+
+  box-shadow:
+    0 0 25px rgba(124,58,237,.45);
+}
+
+.logo-text h1 {
+  font-size: 28px;
+  font-weight: 800;
+
+  letter-spacing: -.5px;
+}
+
+/* =========================================
+   TEXTO
+========================================= */
+
+.texto h2 {
+  font-size: 30px;
+  font-weight: 800;
+
+  margin-bottom: 6px;
+
+  letter-spacing: -.5px;
+}
+
+.texto p {
+  color: var(--cinza);
+
+  line-height: 1.5;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.campo label {
+  color: var(--cinza-claro);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* =========================================
+   INPUT BOX
+========================================= */
+
+.input-box {
+  background: var(--glass);
+
+  border: 1px solid rgba(255,255,255,.06);
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  transition: var(--transition);
+}
+
+.input-box:hover {
+  border-color: rgba(255,255,255,.12);
+}
+
+.input-box:focus-within {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 0 4px rgba(124,58,237,.14),
+    0 8px 25px rgba(124,58,237,.16);
+}
+
+.input-box input {
+  width: 100%;
+  height: 50px;
+
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  padding: 0 16px;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input-box input::placeholder {
+  color: #71717a;
+}
+
+/* =========================================
+   EXTRAS
+========================================= */
+
+.extras {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.lembrar {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #d4d4d8;
+
+  font-size: 13px;
+}
+
+.lembrar input {
+  accent-color: #7c3aed;
+}
+
+.esqueceu {
+  color: #a78bfa;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: .2s;
+}
+
+.esqueceu:hover {
+  color: white;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+button[type="submit"] {
+  height: 50px;
+
+  border: none;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #9333ea
+    );
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+
+  margin-top: 4px;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 30px rgba(124,58,237,.38);
+}
+
+button[type="submit"]:active {
+  transform: scale(.98);
+}
+
+/* =========================================
+   ERRO
+========================================= */
+
+.erro {
+  background: rgba(239,68,68,.10);
+
+  border: 1px solid rgba(239,68,68,.22);
+
+  color: #f87171;
+
+  padding: 12px 14px;
+
+  border-radius: 14px;
+
+  margin-bottom: 18px;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+  margin-top: 20px;
+
+  text-align: center;
+
+  color: #71717a;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.rodape a {
+  color: #c4b5fd;
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+.rodape a:hover {
+  color: white;
+}
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 520px) {
+
+  body {
+    overflow-y: auto;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .texto h2 {
+    font-size: 26px;
+  }
+
+  .extras {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
